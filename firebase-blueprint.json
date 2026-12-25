@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Personal student profile, curriculum preferences, gamification stats, and parent summary settings",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the student" },
+        "displayName": { "type": "string", "description": "Student display name" },
+        "email": { "type": "string", "description": "Student email address (PII, owner/admin only)" },
+        "photoUrl": { "type": "string", "description": "Optional Google avatar URL" },
+        "language": { "type": "string", "enum": ["EN", "UR", "AR"], "description": "Interface and AI response language (Hindi not supported)" },
+        "country": { "type": "string", "description": "Student country" },
+        "educationBoard": { "type": "string", "description": "Selected school board or curriculum" },
+        "classGrade": { "type": "integer", "description": "Class level from 1 to 12" },
+        "academicGroup": { "type": "string", "description": "Academic group such as Science, Computer Science, Humanities, or General" },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"], "description": "UI theme preference" },
+        "voiceSpeed": { "type": "number", "description": "TTS voice speed multiplier between 0.5 and 2.0" },
+        "learningPoints": { "type": "integer", "description": "Accumulated educational reward points" },
+        "streakDays": { "type": "integer", "description": "Consecutive active learning days" },
+        "totalQuestionsAsked": { "type": "integer", "description": "Total AI Teacher questions asked" },
+        "totalMathSolved": { "type": "integer", "description": "Total step-by-step math solutions completed" },
+        "totalNotesCreated": { "type": "integer", "description": "Total saved notes and writings" },
+        "totalTestsTaken": { "type": "integer", "description": "Total completed quizzes/exams" },
+        "totalStudyMinutes": { "type": "integer", "description": "Estimated total study minutes" },
+        "lastActiveDate": { "type": "string", "description": "ISO date yyyy-MM-dd of last activity" },
+        "parentPinEnabled": { "type": "boolean", "description": "Whether Parent Summary requires a local lock" },
+        "parentPin": { "type": "string", "description": "Optional 4-digit parent PIN" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "displayName", "language", "educationBoard", "classGrade", "themeMode", "voiceSpeed", "learningPoints", "streakDays", "totalQuestionsAsked", "totalMathSolved", "totalNotesCreated", "totalTestsTaken", "totalStudyMinutes", "createdAt", "updatedAt"]
+    },
+    "ConversationEntry": {
+      "title": "ConversationEntry",
+      "description": "Saved AI Smart Teacher or Math Solver Q&A record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "language": { "type": "string", "enum": ["EN", "UR", "AR"] },
+        "mode": { "type": "string" },
+        "prompt": { "type": "string" },
+        "response": { "type": "string" },
+        "hasAttachment": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "language", "mode", "prompt", "response", "hasAttachment", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Student saved notes, homework solutions, school writings, math solutions, and Q&A sheets",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "subject": { "type": "string" },
+        "language": { "type": "string", "enum": ["EN", "UR", "AR"] },
+        "classGrade": { "type": "integer" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "subject", "language", "classGrade", "content", "createdAt", "updatedAt"]
+    },
+    "TestResult": {
+      "title": "TestResult",
+      "description": "Completed test/examination record with score breakdown and weak topics",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "board": { "type": "string" },
+        "classGrade": { "type": "integer" },
+        "language": { "type": "string", "enum": ["EN", "UR", "AR"] },
+        "difficulty": { "type": "string" },
+        "totalMarks": { "type": "integer" },
+        "obtainedMarks": { "type": "integer" },
+        "percentage": { "type": "number" },
+        "correctCount": { "type": "integer" },
+        "incorrectCount": { "type": "integer" },
+        "timeTakenSeconds": { "type": "integer" },
+        "weakTopics": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "topic", "board", "classGrade", "language", "difficulty", "totalMarks", "obtainedMarks", "percentage", "correctCount", "incorrectCount", "timeTakenSeconds", "weakTopics", "createdAt", "updatedAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Daily study plan and timetable entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "dayLabel": { "type": "string" },
+        "timeLabel": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "dayLabel", "timeLabel", "completed", "createdAt", "updatedAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Super Admin configurable platform settings, announcement, and plan parameters",
+      "type": "object",
+      "properties": {
+        "announcement": { "type": "string" },
+        "schoolOnlyModeEnabled": { "type": "boolean" },
+        "freeDailyQuestionLimit": { "type": "integer" },
+        "premiumPriceLabel": { "type": "string" },
+        "supportedBoardsSummary": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["announcement", "schoolOnlyModeEnabled", "freeDailyQuestionLimit", "premiumPriceLabel", "supportedBoardsSummary", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "StudentProfile" },
+      "description": "Private student profile isolated to owner or verified admin"
+    },
+    "/users/{userId}/conversations/{convId}": {
+      "schema": { "$ref": "ConversationEntry" },
+      "description": "Student AI Teacher conversation history"
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "StudyNote" },
+      "description": "Student saved notes, homework solutions, math solutions, and writings"
+    },
+    "/users/{userId}/testResults/{resultId}": {
+      "schema": { "$ref": "TestResult" },
+      "description": "Student completed examination and quiz results"
+    },
+    "/users/{userId}/studyTasks/{taskId}": {
+      "schema": { "$ref": "StudyTask" },
+      "description": "Student daily study timetable items"
+    },
+    "/admins/{adminId}": {
+      "schema": "AdminRole",
+      "description": "Trusted admin allowlist managed server-side"
+    },
+    "/platformConfig/{configId}": {
+      "schema": { "$ref": "PlatformConfig" },
+      "description": "Global platform configuration readable by signed-in students and writable by Super Admin"
+    }
+  }
+}

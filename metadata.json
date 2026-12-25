@@ -1,0 +1,6 @@
+{
+  "name": "Hijazi AI Teacher",
+  "description": "Your personal AI school teacher for Class 1–12 in English, Urdu, and Arabic with step-by-step math, photo solver, voice teacher, homework helper, notes, tests, and progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
