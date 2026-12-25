@@ -384,24 +384,26 @@ private fun HomeworkSubScreen(
                 }
                 if (photoBitmap != null) {
                     item {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(MaterialTheme.colorScheme.secondaryContainer)
-                                .padding(8.dp)
-                        ) {
-                            Image(
-                                bitmap = photoBitmap!!.asImageBitmap(),
-                                contentDescription = "Homework photo",
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.size(50.dp).clip(RoundedCornerShape(8.dp))
-                            )
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Text("Worksheet photo attached", style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
-                            IconButton(onClick = { photoBitmap = null }) {
-                                Icon(Icons.Rounded.Close, contentDescription = "Remove")
+                        photoBitmap?.let { previewBmp ->
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(MaterialTheme.colorScheme.secondaryContainer)
+                                    .padding(8.dp)
+                            ) {
+                                Image(
+                                    bitmap = previewBmp.asImageBitmap(),
+                                    contentDescription = "Homework photo",
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.size(50.dp).clip(RoundedCornerShape(8.dp))
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Text("Worksheet photo attached", style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
+                                IconButton(onClick = { photoBitmap = null }) {
+                                    Icon(Icons.Rounded.Close, contentDescription = "Remove")
+                                }
                             }
                         }
                     }

@@ -173,9 +173,13 @@ fun TeacherScreen(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) {
-            val uri = MediaUtils.createCameraCaptureUri(context)
-            pendingCameraUri = uri
-            cameraLauncher.launch(uri)
+            try {
+                val uri = MediaUtils.createCameraCaptureUri(context)
+                pendingCameraUri = uri
+                cameraLauncher.launch(uri)
+            } catch (_: Exception) {
+                onNotify("No camera app is available on this device.")
+            }
         } else {
             onNotify("Camera permission is needed to snap textbook questions.")
         }
@@ -409,9 +413,10 @@ fun TeacherScreen(
                         modifier = Modifier.padding(10.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        if (attachedBitmap != null) {
+                        val previewBmp = attachedBitmap
+                        if (previewBmp != null) {
                             Image(
-                                bitmap = attachedBitmap!!.asImageBitmap(),
+                                bitmap = previewBmp.asImageBitmap(),
                                 contentDescription = "Selected photo",
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier

@@ -10,7 +10,11 @@ import java.util.UUID
 
 class TtsController(context: Context) : TextToSpeech.OnInitListener {
     private val appContext = context.applicationContext
-    private var tts: TextToSpeech? = TextToSpeech(appContext, this)
+    private var tts: TextToSpeech? = try {
+        TextToSpeech(appContext, this)
+    } catch (_: Exception) {
+        null
+    }
     private var initialized = false
 
     private val _isSpeaking = MutableStateFlow(false)

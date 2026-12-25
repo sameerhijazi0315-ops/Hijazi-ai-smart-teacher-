@@ -83,8 +83,8 @@ object MediaUtils {
     }
 
     fun exportNoteAsPdfAndShare(context: Context, title: String, subtitle: String, content: String): Result<Unit> {
+        val pdfDoc = PdfDocument()
         return try {
-            val pdfDoc = PdfDocument()
             val pageWidth = 595 // A4 width in points
             val pageHeight = 842 // A4 height in points
             val margin = 42
@@ -105,7 +105,7 @@ object MediaUtils {
                 textSize = 11.5f
             }
 
-            val fullText = content.trim()
+            val fullText = content.trim().ifBlank { "No content available." }
             val staticLayout = StaticLayout.Builder
                 .obtain(fullText, 0, fullText.length, bodyPaint, contentWidth)
                 .setAlignment(Layout.Alignment.ALIGN_NORMAL)
@@ -156,7 +156,6 @@ object MediaUtils {
             val safeName = title.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_').ifBlank { "hijazi_notes" }.take(40)
             val file = File(exportDir, "${safeName}.pdf")
             FileOutputStream(file).use { out -> pdfDoc.writeTo(out) }
-            pdfDoc.close()
 
             val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
@@ -169,6 +168,8 @@ object MediaUtils {
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)
+        } finally {
+            pdfDoc.close()
         }
     }
 }

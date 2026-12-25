@@ -136,9 +136,13 @@ fun MathSolverScreen(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) {
-            val uri = MediaUtils.createCameraCaptureUri(context)
-            pendingCameraUri = uri
-            cameraLauncher.launch(uri)
+            try {
+                val uri = MediaUtils.createCameraCaptureUri(context)
+                pendingCameraUri = uri
+                cameraLauncher.launch(uri)
+            } catch (_: Exception) {
+                onNotify("No camera app is available on this device.")
+            }
         } else {
             onNotify("Camera permission is needed to scan math equations.")
         }
@@ -266,7 +270,8 @@ fun MathSolverScreen(
                                 .testTag("math_problem_input")
                         )
 
-                        if (photoBitmap != null) {
+                        val previewBmp = photoBitmap
+                        if (previewBmp != null) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier
@@ -276,7 +281,7 @@ fun MathSolverScreen(
                                     .padding(8.dp)
                             ) {
                                 Image(
-                                    bitmap = photoBitmap!!.asImageBitmap(),
+                                    bitmap = previewBmp.asImageBitmap(),
                                     contentDescription = "Math problem photo",
                                     contentScale = ContentScale.Crop,
                                     modifier = Modifier
